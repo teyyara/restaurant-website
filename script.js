@@ -29,6 +29,12 @@ const message = document.getElementById('message');
 
 const reservationList = document.getElementById('reservation-list');
 
+const todayDate = new Date().toISOString().split('T')[0];
+
+dateInput.min = todayDate;
+
+dateInput.value = todayDate;
+
 
 /* LOAD SAVED RESERVATIONS */
 
@@ -42,13 +48,38 @@ form.addEventListener('submit', function(e) {
 
     e.preventDefault();
 
+    const selectedDate = new Date(dateInput.value);
+
+    const dateRegex = /^\d{4}-\d{2}-\d{2}$/;
+
+    const today = new Date();
+
+    today.setHours(0,0,0,0);
+
+
     if (
-        nameInput.value === '' ||
-        emailInput.value === '' ||
+        nameInput.value.trim() === '' ||
+        emailInput.value.trim() === '' ||
         dateInput.value === ''
     ) {
 
         message.textContent = 'Please fill in all fields.';
+        message.style.color = '#ff4d4d';
+
+    }
+
+    else if ( !dateRegex.test(dateInput.value) || isNaN(selectedDate.getTime()) ) 
+    {
+        message.textContent = 'Please enter a valid date.';
+        message.style.color = '#ff4d4d';
+
+    }
+
+    else if (selectedDate < today) {
+
+        message.textContent =
+            'Reservation date cannot be in the past.';
+
         message.style.color = '#ff4d4d';
 
     }
